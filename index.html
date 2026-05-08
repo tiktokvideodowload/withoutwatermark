@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TokDrop Pro - TikTok Downloader</title>
+
+<style>
+
+body{
+    margin:0;
+    padding:0;
+    font-family:Arial,sans-serif;
+    background:#0f172a;
+    color:white;
+}
+
+.container{
+    width:90%;
+    max-width:700px;
+    margin:auto;
+    text-align:center;
+    padding-top:100px;
+}
+
+h1{
+    font-size:55px;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    color:#cbd5e1;
+    margin-bottom:40px;
+}
+
+.box{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+input{
+    flex:1;
+    min-width:250px;
+    padding:18px;
+    border:none;
+    border-radius:12px;
+    font-size:16px;
+}
+
+button{
+    padding:18px 30px;
+    border:none;
+    border-radius:12px;
+    background:#ef4444;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    opacity:0.9;
+}
+
+#result{
+    margin-top:40px;
+}
+
+.download-btn{
+    display:inline-block;
+    margin-top:20px;
+    background:#22c55e;
+    padding:15px 25px;
+    border-radius:10px;
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.ads{
+    margin-top:80px;
+    padding:30px;
+    background:#1e293b;
+    border-radius:15px;
+}
+
+video{
+    border-radius:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>TokDrop Pro</h1>
+
+    <p class="subtitle">
+        Download TikTok videos in HD without watermark
+    </p>
+
+    <div class="box">
+
+        <input
+            type="text"
+            id="url"
+            placeholder="Paste TikTok video link here"
+        >
+
+        <button onclick="downloadVideo()">
+            Download
+        </button>
+
+    </div>
+
+    <div id="result"></div>
+
+    <div class="ads">
+
+        <!-- GOOGLE ADSENSE -->
+        <p>Advertisement Space</p>
+
+    </div>
+
+</div>
+
+<script>
+
+async function downloadVideo(){
+
+    const url = document.getElementById('url').value;
+
+    const result = document.getElementById('result');
+
+    result.innerHTML = "Loading...";
+
+    try{
+
+        const response = await fetch(
+            `https://www.tikwm.com/api/?url=${url}`
+        );
+
+        const data = await response.json();
+
+        result.innerHTML = `
+            <video width="100%" controls src="${data.data.play}"></video>
+
+            <br>
+
+            <a
+                class="download-btn"
+                href="${data.data.play}"
+                target="_blank"
+            >
+                Download HD Video
+            </a>
+        `;
+
+    }catch(err){
+
+        result.innerHTML = "Error downloading video.";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
